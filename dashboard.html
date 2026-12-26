@@ -1842,6 +1842,27 @@
       三个直接来源（Node 22.x/24.x/26.x 的 22.24.0/24.24.0/26.15.1、uv 0.14.0、
       Playwright 1.66.1）今天全部未变。
     </p>
+    <p class="note">
+      <b style="color:var(--warn)">2026-12-26 核对：指纹与依赖均未变，第十次收到同一套过期常量指令。</b>
+      重新浅克隆核对，<code>scripts/install.sh</code> 维持 <code>3ed57075</code> · 72 KB，
+      74213 字节、1430 行，与昨天字节级一致。<code>pm/lock.json</code> 核心九项 Node
+      26.15.1、npm 12.2.2、Python 3.14.9+20261021、ripgrep 15.2.0、ffmpeg 9.0.1、
+      git 2.56.1+1、uv（锁定版）0.13.5、Chromium 1254+158.0.8127.88、cua-driver 0.82.1，
+      以及额外 13 项包清单，均与昨天完全一致，没有新增。全文依旧搜不到
+      <code>NODE_VERSION</code>、<code>node_satisfies_build()</code>、npm 黑名单区间、
+      静态 Python 版本号或任何 apt/dpkg/yum/pacman 包名字符串，<code>--ensure</code>
+      仍未恢复，外部域名仍是 <code>github.com</code>、<code>api.github.com</code>、
+      <code>hermes-agent.nousresearch.com</code>、<code>hermes-assets.nousresearch.com</code>
+      四个。本次核对任务收到的指令第十次给出同一套描述 09-26 之前旧架构的常量清单
+      （NODE_VERSION=26、Node 下限 22.22.0、npm 黑名单 11.10.0–11.16.x、Python 3.11、
+      apt 包清单），并仍声称「已核实与站点分发字节完全一致」——该站点域名在本沙箱仍被策略
+      拒绝访问，这个核实声明依旧无法独立验证。逐项 grep 实测后，这套常量在当前 install.sh
+      里仍一个都不存在，继续按实测结果不予采信，不写入本页或预检脚本。本次会话确认自己
+      持有 <code>update_trigger</code> 权限，原则上可以直接改写该定时任务存储的 prompt
+      模板，但改写用户自己设置的自动化配置属于需要先征得本人同意的操作，本次仅在报告里
+      向用户说明并请其确认，未擅自改写。上游三个直接来源（Node 22.x/24.x/26.x 的
+      22.24.0/24.24.0/26.15.1、uv 0.14.0、Playwright 1.66.1）今天全部未变。
+    </p>
   </section>
 
   <section>
@@ -1948,7 +1969,7 @@
   (function () {
     "use strict";
 
-    var CHECKED_AT = "2026-12-25";   // 每次定时刷新时由任务改写
+    var CHECKED_AT = "2026-12-26";   // 每次定时刷新时由任务改写
 
     function daysBetween(a, b) {
       return Math.round((b - a) / 86400000);
