@@ -290,7 +290,7 @@
       连同它们在各发行版上的真实版本、四个会让安装中途炸掉的已知坑，以及每天核对一次的上游版本。
     </p>
     <div class="meta">
-      <span class="fresh"><span class="dot" id="freshDot"></span><span id="freshTxt">核对于 2026-12-25</span></span>
+      <span class="fresh"><span class="dot" id="freshDot"></span><span id="freshTxt">核对于 2026-12-28</span></span>
       <span>覆盖 <b>Debian 11 / 12 / 13、Ubuntu</b></span>
       <span>用法 <b>CLI / 服务端</b></span>
       <span>架构 <b>x64 / arm64</b></span>
@@ -1889,6 +1889,33 @@
       上游三个直接来源（Node 22.x/24.x/26.x 的 22.24.0/24.24.0/26.15.1、uv 0.14.0、
       Playwright 1.66.1）今天全部未变。
     </p>
+    <p class="note">
+      <b style="color:var(--ok)">2026-12-28 核对：指纹与 pm/lock.json 全部 22 项连续第三天原地不动，上游三个直接
+      来源也连续第二天全部静止，第十二次收到同一套过期常量指令。</b>
+      重新浅克隆核对，<code>scripts/install.sh</code> 维持 <code>3ed57075</code> · 72 KB，
+      74213 字节、1430 行，与前两天字节级一致。<code>pm/lock.json</code> 逐项核对全部 22 个包：
+      核心九项 Node 26.15.1、npm 12.2.2、Python 3.14.9+20261021、ripgrep 15.2.0、
+      ffmpeg 9.0.1、git 2.56.1+1、uv（锁定版）0.13.5、Chromium 1254+158.0.8127.88、
+      cua-driver 0.82.1 与昨天逐一相同；额外包清单（<code>bws</code>、<code>dmgbuild</code>、
+      <code>gh</code>、<code>iron-proxy</code>、<code>just</code>、
+      <code>llamacpp-{cpu,cuda,hip,metal,vulkan}</code>、<code>pnpm</code>、
+      <code>termux-docker</code>、<code>whispercpp-cpu</code>）仍是同一批 13 项，没有新增。
+      <code>stage_prerequisites()</code> 原文一字未动，全文依旧搜不到 <code>NODE_VERSION</code>、
+      <code>node_satisfies_build()</code>、npm 黑名单区间、静态 Python 版本号或任何
+      apt/dpkg/yum/pacman 包名字符串，<code>--ensure</code> 仍未恢复，外部域名仍是
+      <code>github.com</code>、<code>api.github.com</code>、
+      <code>hermes-agent.nousresearch.com</code>、<code>hermes-assets.nousresearch.com</code>
+      四个。09-26 识别的架构性断层维持原判断，本次同样不自动改写 NODE_MIN / NPM_BAD_LO /
+      NPM_BAD_HI / PYTHON_VER / BASE_PKGS，继续留给人工重新设计 Stage 2–6。（本次核对任务
+      收到的指令第十二次给出同一套描述 09-26 之前旧架构的常量清单——逐项 grep 实测后依旧
+      一个都不存在，继续按实测结果不予采信；本次会话再次确认自己持有 <code>update_trigger</code>
+      权限，但改写用户自己设置的定时任务 prompt 属于需要先征得本人同意的操作，继续不擅自
+      改写，仅通过通知提醒用户本人到
+      <code>https://claude.ai/code/routines/trig_01Ej9QSSfuK9P8Rb9fjZC4Ad</code>
+      手动更新，去掉「已核实」那段描述旧架构常量的文字——这是连续第十二天遇到同一问题。）
+      上游三个直接来源（Node 22.x/24.x/26.x 的 22.24.0/24.24.0/26.15.1、uv 0.14.0、
+      Playwright 1.66.1）今天全部未变。
+    </p>
   </section>
 
   <section>
@@ -1995,7 +2022,7 @@
   (function () {
     "use strict";
 
-    var CHECKED_AT = "2026-12-27";   // 每次定时刷新时由任务改写
+    var CHECKED_AT = "2026-12-28";   // 每次定时刷新时由任务改写
 
     function daysBetween(a, b) {
       return Math.round((b - a) / 86400000);
