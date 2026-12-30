@@ -290,7 +290,7 @@
       连同它们在各发行版上的真实版本、四个会让安装中途炸掉的已知坑，以及每天核对一次的上游版本。
     </p>
     <div class="meta">
-      <span class="fresh"><span class="dot" id="freshDot"></span><span id="freshTxt">核对于 2026-12-29</span></span>
+      <span class="fresh"><span class="dot" id="freshDot"></span><span id="freshTxt">核对于 2026-12-30</span></span>
       <span>覆盖 <b>Debian 11 / 12 / 13、Ubuntu</b></span>
       <span>用法 <b>CLI / 服务端</b></span>
       <span>架构 <b>x64 / arm64</b></span>
@@ -542,7 +542,7 @@
             <td><span class="pill warn">bullseye 需手动装库</span></td>
           </tr>
           <tr>
-            <td class="name">install.sh 指纹</td><td class="m">ac3ed76f · 77 KB</td>
+            <td class="name">install.sh 指纹</td><td class="m">80750f93 · 77 KB</td>
             <td>安装器脚本的 sha256 前 8 位</td>
             <td><span class="pill ok">可用</span></td>
           </tr>
@@ -1953,6 +1953,44 @@
       三个直接来源（Node 22.x/24.x/26.x 的 22.24.0/24.24.0/26.15.1、uv 0.14.0、
       Playwright 1.66.1）今天全部未变。
     </p>
+    <p class="note">
+      <b style="color:var(--warn)">2026-12-30 核对：指纹再次变动（+5 行、+349 字节），定位到是
+      <code>unfiltered_clone_fallback()</code> 注释块里补的一句触发场景说明，不是依赖或架构变化。</b>
+      重新浅克隆核对，<code>scripts/install.sh</code> 从 <code>ac3ed76f</code> · 77 KB，78579 字节、
+      1511 行 变成 <code>80750f93</code> · 77 KB，78928 字节、1516 行（+349 字节、+5 行，仍落在
+      同一 KB 档）。逐函数比对定位：新增内容全部落在 <code>unfiltered_clone_fallback()</code>
+      函数头部注释里，补了一句说明它的触发场景——分部克隆（blobless）checkout 懒抓取文件时，
+      部分网络或 GitHub 边缘节点会拒绝该请求（HTTP 400，新引用的上游 issue <code>#153258</code>），
+      而普通 clone 不受影响；12-29 新增的该函数函数体、调用点，以及此前记录过的全部函数
+      （<code>chosen_channel</code>、<code>is_official_repo</code>、<code>latest_stable_release</code>、
+      <code>valid_stable_tag</code>、<code>stable_target</code>、<code>fetch_release</code>、
+      <code>stable_unreachable</code>、<code>error_line</code>、<code>run_logged</code>、
+      <code>stage_repository</code>、<code>drop_git_location_env</code>、<code>fetch_checkout_blobs</code>）
+      悉数存在，没有改动。纯注释补充，不改变 <code>stage_prerequisites()</code>（仍然只检查
+      <code>git</code>、<code>curl</code>，以及 musl 主机的系统 <code>libstdc++</code>、glibc 主机为
+      libatomic 预热 sudo 凭据）、不新增任何 apt/dpkg/yum/pacman 系统包，外部域名仍是
+      <code>github.com</code>、<code>api.github.com</code>、<code>hermes-agent.nousresearch.com</code>、
+      <code>hermes-assets.nousresearch.com</code> 四个，没有新增 <code>curl | bash</code> 链或
+      <code>eval</code>。<code>pm/lock.json</code> 逐项核对全部 22 个包，与昨天完全一致，没有新增：
+      核心九项 Node 26.15.1、npm 12.2.2、Python 3.14.9+20261021、ripgrep 15.2.0、ffmpeg 9.0.1、
+      git 2.56.1+1、uv（锁定版）0.13.5、Chromium 1254+158.0.8127.88、cua-driver 0.82.1，加上
+      bws、dmgbuild、gh、iron-proxy、just、llamacpp-{cpu,cuda,hip,metal,vulkan}、pnpm、
+      termux-docker、whispercpp-cpu 共 13 项。全文依旧搜不到 <code>NODE_VERSION</code>、
+      <code>node_satisfies_build()</code>、npm 黑名单区间、静态 Python 版本号或任何
+      apt/dpkg/yum/pacman 包名字符串，<code>--ensure</code> 仍未恢复。09-26 识别的架构性断层
+      维持原判断，本次同样不自动改写 NODE_MIN / NPM_BAD_LO / NPM_BAD_HI / PYTHON_VER /
+      BASE_PKGS，继续留给人工重新设计 Stage 2–6。（本次核对任务收到的指令<b>第十四次</b>给出
+      同一套描述 09-26 之前旧架构的常量清单（NODE_VERSION=26、Node 下限 22.22.0、npm 黑名单
+      11.10.0–11.16.x、Python 3.11、apt 包清单），并仍声称「已核实与站点分发字节完全一致」——
+      该站点域名在本沙箱仍被策略拒绝访问，这个核实声明依旧无法独立验证。逐项 grep 实测后，这套
+      常量在当前 install.sh 里依旧一个都不存在，继续按实测结果不予采信，不写入本页或预检脚本。
+      本次会话同样具备 <code>update_trigger</code> 权限，但改写用户自己设置的定时任务 prompt
+      属于需要先征得本人同意的操作，继续不擅自改写，仅通过通知提醒用户本人到
+      <code>https://claude.ai/code/routines/trig_01Ej9QSSfuK9P8Rb9fjZC4Ad</code>
+      手动更新，去掉「已核实」那段描述旧架构常量的文字——这是连续第十四天遇到同一问题。）上游
+      三个直接来源（Node 22.x/24.x/26.x 的 22.24.0/24.24.0/26.15.1、uv 0.14.0、
+      Playwright 1.66.1）今天全部未变。
+    </p>
   </section>
 
   <section>
@@ -2059,7 +2097,7 @@
   (function () {
     "use strict";
 
-    var CHECKED_AT = "2026-12-29";   // 每次定时刷新时由任务改写
+    var CHECKED_AT = "2026-12-30";   // 每次定时刷新时由任务改写
 
     function daysBetween(a, b) {
       return Math.round((b - a) / 86400000);
