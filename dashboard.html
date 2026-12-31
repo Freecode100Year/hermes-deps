@@ -1991,6 +1991,35 @@
       三个直接来源（Node 22.x/24.x/26.x 的 22.24.0/24.24.0/26.15.1、uv 0.14.0、
       Playwright 1.66.1）今天全部未变。
     </p>
+    <p class="note">
+      <b style="color:var(--warn)">2026-12-31 核对：install.sh 字节级未变，但 pm/lock.json 新增一项——这是本轮连续
+      核对以来首次出现的真实清单变化。</b>
+      重新浅克隆核对，<code>scripts/install.sh</code> 维持 <code>80750f93</code> · 77 KB，78928 字节、
+      1516 行，与昨天字节级一致。<code>pm/lock.json</code> 从 22 项变成<b>23 项</b>：核心九项
+      Node 26.15.1、npm 12.2.2、Python 3.14.9+20261021、ripgrep 15.2.0、ffmpeg 9.0.1、
+      git 2.56.1+1、uv（锁定版）0.13.5、Chromium 1254+158.0.8127.88、cua-driver 0.82.1，
+      与此前记录的 13 项（<code>bws</code>、<code>dmgbuild</code>、<code>gh</code>、
+      <code>iron-proxy</code>、<code>just</code>、<code>llamacpp-{cpu,cuda,hip,metal,vulkan}</code>、
+      <code>pnpm</code>、<code>termux-docker</code>、<code>whispercpp-cpu</code>）数值全部不变；
+      新增的一项是 <code>hermes-asr</code> <b>0.1.0</b>，看名字像是语音识别相关的新内部组件锁定
+      版本。该包不是 apt 系统依赖、不经 <code>command -v</code> 探测，<code>install.sh</code> 字节
+      未变也印证它不在 Stage 0–6 覆盖的 CLI/服务端安装路径里，因此本次不改写 <code>BASE_PKGS</code>，
+      只在此记录以备后续追踪。全文依旧搜不到 <code>NODE_VERSION</code>、
+      <code>node_satisfies_build()</code>、npm 黑名单区间、静态 Python 版本号或任何
+      apt/dpkg/yum/pacman 包名字符串，<code>--ensure</code> 仍未恢复。09-26 识别的架构性断层
+      维持原判断，本次同样不自动改写 NODE_MIN / NPM_BAD_LO / NPM_BAD_HI / PYTHON_VER /
+      BASE_PKGS，继续留给人工重新设计 Stage 2–6。（本次核对任务收到的指令<b>第十五次</b>给出
+      同一套描述 09-26 之前旧架构的常量清单（NODE_VERSION=26、Node 下限 22.22.0、npm 黑名单
+      11.10.0–11.16.x、Python 3.11、apt 包清单），并仍声称「已核实与站点分发字节完全一致」——
+      该站点域名在本沙箱仍被策略拒绝访问，这个核实声明依旧无法独立验证。逐项 grep 实测后，这套
+      常量在当前 install.sh 里依旧一个都不存在，继续按实测结果不予采信，不写入本页或预检脚本。
+      本次会话同样具备 <code>update_trigger</code> 权限，但改写用户自己设置的定时任务 prompt
+      属于需要先征得本人同意的操作，继续不擅自改写，仅通过通知提醒用户本人到
+      <code>https://claude.ai/code/routines/trig_01Ej9QSSfuK9P8Rb9fjZC4Ad</code>
+      手动更新，去掉「已核实」那段描述旧架构常量的文字——这是连续第十五天遇到同一问题。）上游
+      三个直接来源（Node 22.x/24.x/26.x 的 22.24.0/24.24.0/26.15.1、uv 0.14.0、
+      Playwright 1.66.1）今天全部未变。
+    </p>
   </section>
 
   <section>
@@ -2097,7 +2126,7 @@
   (function () {
     "use strict";
 
-    var CHECKED_AT = "2026-12-30";   // 每次定时刷新时由任务改写
+    var CHECKED_AT = "2026-12-31";   // 每次定时刷新时由任务改写
 
     function daysBetween(a, b) {
       return Math.round((b - a) / 86400000);
